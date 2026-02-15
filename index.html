@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry - Food Delivery App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <h1>Hungry</h1>
+        </div>
+        <div class="search-bar">
+            <i class="fa-solid fa-location-dot location-icon"></i>
+            <input type="text" placeholder="Detecting location..." class="location-input" readonly>
+            <div class="divider">|</div>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" placeholder="Search for restaurant, cuisine or a dish" class="search-input"
+                id="searchInput">
+        </div>
+        <div class="auth-buttons" id="authButtons">
+            <button class="login-btn">Log in</button>
+            <button class="signup-btn">Sign up</button>
+        </div>
+        <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="user-info">
+                <i class="fa-solid fa-user-circle"></i>
+                <span class="user-name" id="userName">User</span>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Log out</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Hungry?</h2>
+            <p>Order food from favourite restaurants near you.</p>
+        </div>
+    </section>
+
+    <!-- Categories / Filters (Optional) -->
+    <section class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Italian">Italian</button>
+        <button class="filter-btn" data-filter="American">American</button>
+        <button class="filter-btn" data-filter="Japanese">Japanese</button>
+        <button class="filter-btn" data-filter="Mexican">Mexican</button>
+        <button class="filter-btn" data-filter="Indian">Indian</button>
+    </section>
+
+    <!-- Restaurant Layout -->
+    <section class="restaurant-list" id="restaurantList">
+        <!-- Javascript will populate this -->
+        <p class="loading">Loading restaurants...</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Hungry</div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <p>&copy; 2024 Hungry Technologies Pvt. Ltd.</p>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Log in</h2>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="input-group" id="mobileInputGroup">
+                        <input type="tel" placeholder="Mobile Number" id="mobileNumber" pattern="[0-9]{10}"
+                            maxlength="10" required>
+                    </div>
+                    <div class="input-group hidden" id="otpSection" style="display: none;">
+                        <input type="text" placeholder="Enter OTP" id="otpInput" maxlength="4" pattern="[0-9]{4}">
+                    </div>
+
+                    <button type="button" class="submit-btn" id="sendOtpBtn">Send OTP</button>
+                    <button type="submit" class="submit-btn hidden" id="verifyOtpBtn" style="display: none;">Verify &
+                        Login</button>
+
+                    <p class="switch-text">New to Hungry? <span id="switchToSignup">Create an account</span></p>
+                </form>
+
+                <form id="signupForm" class="hidden" style="display: none;">
+                    <div class="input-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn" id="createAccountBtn">Create account</button>
+                    <p class="switch-text">Already have an account? <span id="switchToLogin">Log in</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content order-content">
+            <span class="close-btn" id="closeOrderModal">&times;</span>
+            <img src="" alt="Order Image" id="orderImage" class="order-image">
+            <h2 id="orderName"></h2>
+            <p class="order-confirmed-text">Order is confirmed.</p>
+            <div class="success-checkmark-small">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <button class="continue-btn" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div class="modal-overlay" id="trackingModal">
+        <div class="modal-content tracking-content">
+            <div class="modal-header">
+                <h2>Track Order</h2>
+                <span class="close-btn" id="closeTrackingModal">&times;</span>
+            </div>
+            <div class="tracking-timeline">
+                <div class="step active" id="step1">
+                    <div class="step-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <div class="step-text">Order Placed</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div class="step-text">Preparing</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-icon"><i class="fa-solid fa-bicycle"></i></div>
+                    <div class="step-text">Out for Delivery</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                    <div class="step-text">Delivered</div>
+                </div>
+            </div>
+            <div class="map-placeholder">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <p>Live Map View</p>
+            </div>
+
+            <div class="driver-info">
+                <div class="driver-details">
+                    <div class="driver-img">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="driver-text">
+                        <h3>Ramesh Kumar</h3>
+                        <p>Delivery Partner</p>
+                    </div>
+                </div>
+                <a href="#" class="call-btn" id="callDriverBtn">
+                    <i class="fa-solid fa-phone"></i> Call
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calling Modal -->
+    <div class="modal-overlay" id="callingModal">
+        <div class="modal-content calling-content">
+            <div class="calling-animation">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring delay"></div>
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <h2>Calling...</h2>
+            <p>Ramesh Kumar</p>
+            <button class="end-call-btn" id="endCallBtn"><i class="fa-solid fa-phone-slash"></i> End Call</button>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
